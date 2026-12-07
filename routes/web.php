@@ -41,3 +41,8 @@ Route::get('/contact', [ContactController::class, 'create'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:contact')
     ->name('contact.store');
+
+Route::prefix('post')->name('post.')->middleware(['auth', 'admin'])->group(function () {
+    Route::resource('dashboard', DashboardController::class);
+    Route::resource('projects', ProjectController::class);
+});

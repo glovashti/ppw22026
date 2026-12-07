@@ -54,8 +54,6 @@ class ProjectController extends Controller
         $project = Project::create($validated);
         $project->technologies()->attach($technologyIds);
 
-        Project::create($validated);
-
         return redirect()->route('post.projects.create')
             ->with('success', 'Project berhasil ditambahkan.');
     }
